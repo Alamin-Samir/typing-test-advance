@@ -1,0 +1,29 @@
+<textarea id="t" placeholder="Type here..." rows="4" cols="40"></textarea>
+<br />
+<button id="b">Start Test</button>
+<p id="time">Time: 60</p>
+<p id="r"></p>
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script>
+  $(function () {
+    let sec, timer;
+    $("#b").click(function () {
+      $("#t").val("").prop("disabled", false).focus();
+      $("#r").text("");
+      sec = 60;
+      $("#time").text("Time: " + sec);
+      clearInterval(timer);
+      timer = setInterval(function () {
+        sec--;
+        $("#time").text("Time: " + sec);
+        if (sec <= 0) {
+          clearInterval(timer);
+          $("#t").prop("disabled", true);
+          let c = $("#t").val().length;
+          $("#r").text("WPM: " + Math.round((c * 1.0) / 5) + " | CPM: " + c);
+        }
+      }, 1000);
+    });
+  });
+</script>
